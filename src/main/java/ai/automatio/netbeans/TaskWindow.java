@@ -13,6 +13,7 @@ import org.openide.windows.WindowManager;
 
 import java.awt.BorderLayout;
 import java.awt.EventQueue;
+import java.awt.KeyboardFocusManager;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
@@ -45,9 +46,9 @@ import javax.swing.table.AbstractTableModel;
 /** The window: a field for a task, and the list of the last ones. */
 @ConvertAsProperties(dtd = "-//ai.automatio.netbeans//Tasks//EN", autostore = false)
 @TopComponent.Description(preferredID = TaskWindow.ID, iconBase = Automatio.ICON, persistenceType = TopComponent.PERSISTENCE_ALWAYS)
-@TopComponent.Registration(mode = "output", openAtStartup = false)
+@TopComponent.Registration(mode = "output", position = 5900, openAtStartup = false)
 @ActionID(category = "Window", id = "ai.automatio.netbeans.TaskWindow")
-@ActionReferences({@ActionReference(path = "Menu/Window", position = 900), @ActionReference(path = Commands.MENU, position = 100)})
+@ActionReferences({@ActionReference(path = "Menu/Window", position = 905), @ActionReference(path = Commands.MENU, position = 100)})
 @TopComponent.OpenActionRegistration(displayName = "Run Automatio Task", preferredID = TaskWindow.ID)
 public final class TaskWindow extends TopComponent implements TaskList.Listener {
     static final String ID = "AutomatioTasks";
@@ -78,6 +79,8 @@ public final class TaskWindow extends TopComponent implements TaskList.Listener 
     private JPanel taskField() {
         goal.setLineWrap(true);
         goal.setWrapStyleWord(true);
+        goal.setFocusTraversalKeys(KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS, null); // Tab goes on to the button
+        goal.setFocusTraversalKeys(KeyboardFocusManager.BACKWARD_TRAVERSAL_KEYS, null);
         goal.getAccessibleContext().setAccessibleName("What should the agent do?");
         int menuKey = Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx();
         goal.getInputMap().put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, menuKey), "run");
@@ -194,7 +197,14 @@ public final class TaskWindow extends TopComponent implements TaskList.Listener 
 
     @Override
     public void tasksChanged() {
-        EventQueue.invokeLater(() -> rows.show(Automatio.get().tasks().all()));
+        EventQueue.invokeLater(() -> {
+            int row = table.getSelectedRow();
+            String selected = row < 0 ? null : rows.entries.get(row).jobId();
+            rows.show(Automatio.get().tasks().all());
+            for (int now = 0; now < rows.entries.size(); now++) {
+                if (rows.entries.get(now).jobId().equals(selected)) table.setRowSelectionInterval(now, now);
+            }
+        });
     }
 
     @Override

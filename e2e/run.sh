@@ -28,11 +28,17 @@ open_ide() {
   xdotool search --name 'NetBeans IDE' windowactivate --sync windowsize 1400 900 windowmove 0 0 || true
   sleep 4
 }
-command_() { # finds a command with the quick search
+command_() { # finds a command with the quick search, and takes the first in the list or the one with the number in $3
   xdotool key --clearmodifiers ctrl+i; sleep 2
   xdotool type --delay 40 "$1"; sleep 5
   shot "find-$2"
+  for _ in $(seq 2 "${3:-1}"); do xdotool key Down; done
   xdotool key Return; sleep 4
+}
+
+open_first_task() { # from the field for the task, over its two buttons, to the list
+  xdotool key --delay 200 Tab Tab Tab Down; sleep 1
+  xdotool key Return; sleep 6
 }
 
 open_ide; shot 1-open
@@ -47,4 +53,25 @@ xdotool key ctrl+Return; sleep 5
 shot 5-working
 sleep 18
 shot 6-done
-cp "$work/user/var/log/messages.log" pictures/messages.log
+open_first_task
+shot 7-result
+grep -q 'three standing desks' pictures/requests.log
+
+xdotool key ctrl+w; sleep 2 # closes the result, so that the notes are in front
+xdotool mousemove 900 270 click 1; sleep 1; xdotool key ctrl+a; sleep 1
+command_ 'Task with Selection' selection
+shot 8-ask
+xdotool type --delay 20 'Suggest a buying plan'; xdotool key Return; sleep 6
+shot 9-second-task
+grep -q 'from the file desk-notes.txt' pictures/requests.log
+
+xdotool key --clearmodifiers alt+F4; sleep 12 # close the IDE and open it again
+shot 10-closed
+cp "$work/user/var/log/messages.log" pictures/messages-1.log
+open_ide; shot 11-again
+command_ 'Run Automatio Task' run-again 2 # the first is the one that was used last
+open_first_task
+shot 12-result-again
+cp "$work/user/var/log/messages.log" pictures/messages-2.log
+test "$(ls "$work/cache/automatio" | wc -l)" = 2 || { echo "A result did not open"; exit 1; }
+if grep -E -A 12 'SEVERE|Exception' pictures/messages-*.log | grep 'ai\.automatio'; then echo 'The plugin threw an error'; exit 1; fi

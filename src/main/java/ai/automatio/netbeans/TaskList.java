@@ -20,8 +20,8 @@ import java.util.logging.Logger;
 final class TaskList {
     private static final Logger LOG = Logger.getLogger(TaskList.class.getName());
     private static final int MOST_KEPT = 50;
-    private static final long POLL_MS = 4_000;
-    private static final long LONGEST_PAUSE_MS = 60_000;
+    private static final int POLL_MS = 4_000;
+    private static final int LONGEST_PAUSE_MS = 60_000;
     private static final int START_ATTEMPTS = 3;
 
     /** Called on a background thread. */
@@ -122,7 +122,7 @@ final class TaskList {
         listeners.forEach(Listener::tasksChanged);
     }
 
-    private void pollLater(long pause) {
+    private void pollLater(int pause) {
         if (all().stream().anyMatch(Entry::isRunning)) poll.schedule(pause);
     }
 

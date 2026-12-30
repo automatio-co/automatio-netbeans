@@ -1,2 +1,5 @@
 Manifest-Version: 1.0
-OpenIDE-Module-Localizing-Bundle: ai/automatio/netbeans/Bundle.properties
+OpenIDE-Module-Display-Category: Tools
+OpenIDE-Module-Short-Description: Give an AI agent a task without leaving the IDE.
+OpenIDE-Module-Layer: ai/automatio/netbeans/layer.xml
+OpenIDE-Module-Java-Dependencies: Java > 17
