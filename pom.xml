@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>io.github.automatio-co</groupId>
+  <artifactId>automatio-netbeans</artifactId>
+  <version>1.0.0</version>
+  <packaging>nbm</packaging>
+  <name>Automatio AI Agent</name>
+  <description>Give an AI agent a task without leaving the IDE: in plain words, alone or about the text you selected. The result opens in an editor. Also reads a public web page and searches the web. Needs an Automatio account, free to start.</description>
+  <url>https://github.com/automatio-co/automatio-netbeans</url>
+  <organization><name>Automatio</name><url>https://automatio.ai</url></organization>
+  <licenses>
+    <license><name>MIT</name><url>https://opensource.org/license/mit</url></license>
+  </licenses>
+  <developers>
+    <developer><name>Automatio</name><email>support@automatio.ai</email><organizationUrl>https://automatio.ai</organizationUrl></developer>
+  </developers>
+  <scm>
+    <url>https://github.com/automatio-co/automatio-netbeans</url>
+    <connection>scm:git:https://github.com/automatio-co/automatio-netbeans.git</connection>
+  </scm>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <netbeans.version>RELEASE250</netbeans.version>
+  </properties>
+
+  <dependencies>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-netbeans-api-progress</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-netbeans-modules-keyring</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-netbeans-modules-settings</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-openide-awt</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-openide-dialogs</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-openide-filesystems</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-openide-loaders</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-openide-modules</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-openide-nodes</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-openide-text</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-openide-util</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-openide-util-lookup</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-openide-util-ui</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency><groupId>org.netbeans.api</groupId><artifactId>org-openide-windows</artifactId><version>${netbeans.version}</version></dependency>
+    <dependency>
+      <groupId>com.google.code.gson</groupId>
+      <artifactId>gson</artifactId>
+      <version>2.13.2</version>
+      <exclusions><exclusion><groupId>com.google.errorprone</groupId><artifactId>error_prone_annotations</artifactId></exclusion></exclusions>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.13.4</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.netbeans.utilities</groupId>
+        <artifactId>nbm-maven-plugin</artifactId>
+        <version>14.5</version>
+        <extensions>true</extensions>
+        <configuration>
+          <codeNameBase>ai.automatio.netbeans</codeNameBase>
+          <author>Automatio</author>
+          <licenseName>MIT</licenseName>
+          <licenseFile>LICENSE</licenseFile>
+          <homePageUrl>https://github.com/automatio-co/automatio-netbeans</homePageUrl>
+        </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.0</version>
+      </plugin>
+      <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.5.3</version></plugin>
+      <plugin>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.2</version>
+        <configuration><archive><manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile></archive></configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.3.1</version>
+        <executions><execution><phase>package</phase><goals><goal>jar-no-fork</goal></goals></execution></executions>
+      </plugin>
+      <plugin>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.11.2</version>
+        <configuration><doclint>none</doclint><show>package</show></configuration>
+        <executions><execution><phase>package</phase><goals><goal>jar</goal></goals></execution></executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
