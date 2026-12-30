@@ -7,8 +7,10 @@ here=$(cd "$(dirname "$0")" && pwd)
 work=$(mktemp -d)
 mkdir -p pictures "$work/docs" "$work/user"
 
-curl -fsSL "https://archive.apache.org/dist/netbeans/netbeans/$release/netbeans-$release-bin.zip" -o "$work/ide.zip"
-unzip -q "$work/ide.zip" -d "$work"
+ide="$HOME/ide/netbeans-$release.zip" # kept by the workflow: the archive of Apache is slow
+mkdir -p "$HOME/ide"
+[ -f "$ide" ] || curl -fsSL --retry 3 "https://archive.apache.org/dist/netbeans/netbeans/$release/netbeans-$release-bin.zip" -o "$ide"
+unzip -q "$ide" -d "$work"
 unzip -q "$here"/../target/*.nbm 'netbeans/*' -d "$work/nbm"
 cp -r "$work/nbm/netbeans/." "$work/user/"
 
