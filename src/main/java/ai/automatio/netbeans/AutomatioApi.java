@@ -125,7 +125,7 @@ final class AutomatioApi {
                 .timeout(ANSWER_TIMEOUT)
                 .header("Authorization", "Bearer " + key)
                 .header("Accept", "application/json")
-                .header("User-Agent", "automatio-netbeans/1.0.1");
+                .header("User-Agent", "automatio-netbeans/1.0.2");
             if (body != null) {
                 request.header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(body)));
             }

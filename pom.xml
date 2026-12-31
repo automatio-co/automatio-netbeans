@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.github.automatio-co</groupId>
   <artifactId>automatio-netbeans</artifactId>
-  <version>1.0.1</version>
+  <version>1.0.2</version>
   <packaging>nbm</packaging>
   <name>Automatio AI Agent</name>
   <description>Give an AI agent a task without leaving the IDE: in plain words, alone or about the text you selected. The result opens in an editor. Also reads a public web page and searches the web. Needs an Automatio account, free to start.</description>
